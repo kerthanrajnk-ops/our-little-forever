@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffe5ef">
+<title>Our Little Forever ❤️</title>
+<style>
+:root{--pink:#f7a9c4;--deep:#a83d68;--ink:#633449;--paper:#fff9fb}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(135deg,#ffeaf1,#fff8fb 55%,#fce0eb);min-height:100vh}
+button,input,textarea{font:inherit}button{border:0;border-radius:24px;padding:12px 20px;background:#c95782;color:white;font-weight:bold;cursor:pointer;box-shadow:0 5px 14px #c9578233}button:disabled{opacity:.45}
+.wrap{max-width:850px;margin:auto;padding:18px}.panel{background:#ffffffdc;border:1px solid #f5c8d8;border-radius:24px;padding:22px;box-shadow:0 12px 35px #9b4a6814}
+h1,h2{text-align:center;color:var(--deep)}h1{font-size:clamp(2rem,7vw,3.2rem);margin:8px 0}h2{font-size:clamp(1.5rem,5vw,2.1rem)}
+p{line-height:1.65;white-space:pre-wrap}.muted{text-align:center;color:#9b667c}.field{margin:14px 0}.field label{display:block;font-weight:bold;margin-bottom:6px}.field input[type=text],.field textarea{width:100%;padding:12px;border:1px solid #e8b7ca;border-radius:12px;background:#fffdfd;color:var(--ink)}textarea{min-height:120px;resize:vertical}.field input[type=file]{width:100%;padding:9px;background:#fff5f8;border-radius:12px}
+#app{display:none}.page{display:none;min-height:68vh;position:relative;overflow:hidden}.page.active{display:flex;flex-direction:column;justify-content:center}.hero-photo{display:block;max-width:100%;max-height:54vh;object-fit:contain;margin:12px auto;border-radius:22px;box-shadow:0 8px 28px #a83d6826}.thought-page{min-height:68vh;position:relative;padding:12px 8px}.corner{width:27%;max-width:155px;aspect-ratio:1;object-fit:cover;border:7px solid white;box-shadow:0 4px 18px #9b4a6830}.top-right{float:right;transform:rotate(5deg);margin:0 0 12px 14px}.bottom-left{float:left;transform:rotate(-5deg);margin:12px 14px 0 0}.thought-copy{font-size:clamp(1.05rem,3.4vw,1.35rem);line-height:1.8;white-space:pre-wrap;text-align:center;padding:18px 8px}.video{width:100%;max-height:55vh;border-radius:18px;background:#2b1720}.letter{background:#fffdfb;border:1px solid #f1c6d5;border-radius:12px;padding:clamp(18px,5vw,34px);box-shadow:0 8px 25px #a83d6814;font-size:1.12rem;line-height:1.9;white-space:pre-wrap}.future{font-size:clamp(1.2rem,4vw,1.6rem);text-align:center;line-height:1.9;white-space:pre-wrap}.nav{display:flex;justify-content:space-between;gap:12px;margin-top:18px}.nav button{min-width:110px}.dots{text-align:center;color:#b66a89;margin:10px}.musicbar{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto}.musicbar button{padding:8px 15px}.heart{position:fixed;bottom:-30px;pointer-events:none;animation:float 7s linear infinite;opacity:.55}@keyframes float{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}.hidden{display:none!important}.small{font-size:.92rem;color:#916579}.center{text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section id="setup" class="panel">
+<h1>Our Little Forever ❤️</h1>
+<p class="muted">Make your own five-page apology surprise. Everything is prepared on this device; your photos, video and song will be packed into the finished HTML file.</p>
+<div class="field"><label>1. Our picture (Page 1)</label><input id="photo1" type="file" accept="image/*"></div>
+<div class="field"><label>2. Page 2 – photo for the top-right corner</label><input id="photo2a" type="file" accept="image/*"></div>
+<div class="field"><label>Page 2 – photo for the bottom-left corner</label><input id="photo2b" type="file" accept="image/*"></div>
+<div class="field"><label>3. Our mini video (Page 3)</label><input id="video" type="file" accept="video/*"></div>
+<div class="field"><label>Background music for all pages</label><input id="audio" type="file" accept="audio/*"></div>
+<div class="field"><label>Your thoughts about her (Page 2)</label><textarea id="thoughts" placeholder="Write everything you love and appreciate about her..."></textarea></div>
+<div class="field"><label>Your apology (Page 4)</label><textarea id="apology" placeholder="Write your apology honestly, in your own words..."></textarea></div>
+<div class="field"><label>Your future together (Page 5)</label><textarea id="future" placeholder="Write about the memories, dreams and future you hope to share..."></textarea></div>
+<div class="field"><label>Her name or nickname (optional)</label><input id="hername" type="text" placeholder="My love..."></div>
+<div class="center"><button id="make">Create my finished app ❤️</button></div>
+<p class="small">Tip: choose your media files from your phone's Gallery or Files. For easier sharing, keep the video reasonably small.</p>
+</section>
+<section id="app" class="panel">
+<div class="musicbar"><button id="musicToggle">♫ Play music</button><span class="small">A song for every page</span></div>
+<div class="dots" id="counter">Page 1 of 5</div>
+<div class="page active" id="p1"><h1 id="welcome">Our Little Forever ❤️</h1><p class="muted">Every picture with you is a favourite memory.</p><img class="hero-photo" id="showPhoto1" alt="Our picture"></div>
+<div class="page" id="p2"><h2>My Thoughts About You 💗</h2><div class="thought-page"><img class="corner top-right" id="showPhoto2a" alt="Our memory"><div class="thought-copy" id="showThoughts"></div><img class="corner bottom-left" id="showPhoto2b" alt="Our memory"></div></div>
+<div class="page" id="p3"><h2>A Little Memory of Us 🎬</h2><p class="muted">Some moments deserve to be watched again and again.</p><video class="video" id="showVideo" controls playsinline></video></div>
+<div class="page" id="p4"><h2>I'm Truly Sorry 🥺</h2><div class="letter" id="showApology"></div></div>
+<div class="page" id="p5"><h2>Our Future Together ✨</h2><p class="future" id="showFuture"></p><p class="muted">One step, one day, one beautiful memory at a time. ❤️</p></div>
+<div class="nav"><button id="prev" disabled>← Previous</button><button id="next">Next →</button></div>
+<p class="muted small">Made with love ❤️</p>
+</section>
+</div>
+<audio id="bgMusic" loop></audio>
+<script>
+const $=id=>document.getElementById(id);
+const readFile=file=>new Promise((resolve,reject)=>{if(!file){resolve("");return}const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});
+$('make').addEventListener('click',async()=>{
+ const files={photo1:$('photo1').files[0],photo2a:$('photo2a').files[0],photo2b:$('photo2b').files[0],video:$('video').files[0],audio:$('audio').files[0]};
+ if(!files.photo1||!files.photo2a||!files.photo2b||!files.video||!files.audio){alert('Please add all 5 media files: 3 photos, 1 video and 1 audio track.');return}
+ const btn=$('make');btn.disabled=true;btn.textContent='Preparing your surprise…';
+ try{
+  const data={};for(const k in files)data[k]=await readFile(files[k]);
+  data.thoughts=$('thoughts').value;data.apology=$('apology').value;data.future=$('future').value;data.hername=$('hername').value;
+  const payload=JSON.stringify(data).replace(/</g,'\\u003c');
+  const finalHTML=`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffe5ef"><title>Our Little Forever ❤️</title><style>${document.querySelector('style').textContent}</style></head><body><div class="wrap"><section id="app" class="panel" style="display:block"><div class="musicbar"><button id="musicToggle">♫ Play music</button><span class="small">A song for every page</span></div><div class="dots" id="counter">Page 1 of 5</div><div class="page active" id="p1"><h1 id="welcome">Our Little Forever ❤️</h1><p class="muted">Every picture with you is a favourite memory.</p><img class="hero-photo" id="showPhoto1" alt="Our picture"></div><div class="page" id="p2"><h2>My Thoughts About You 💗</h2><div class="thought-page"><img class="corner top-right" id="showPhoto2a" alt="Our memory"><div class="thought-copy" id="showThoughts"></div><img class="corner bottom-left" id="showPhoto2b" alt="Our memory"></div></div><div class="page" id="p3"><h2>A Little Memory of Us 🎬</h2><p class="muted">Some moments deserve to be watched again and again.</p><video class="video" id="showVideo" controls playsinline></video></div><div class="page" id="p4"><h2>I'm Truly Sorry 🥺</h2><div class="letter" id="showApology"></div></div><div class="page" id="p5"><h2>Our Future Together ✨</h2><p class="future" id="showFuture"></p><p class="muted">One step, one day, one beautiful memory at a time. ❤️</p></div><div class="nav"><button id="prev" disabled>← Previous</button><button id="next">Next →</button></div><p class="muted small">Made with love ❤️</p></section></div><audio id="bgMusic" loop></audio><script>const DATA=${payload};const $=id=>document.getElementById(id);$('showPhoto1').src=DATA.photo1;$('showPhoto2a').src=DATA.photo2a;$('showPhoto2b').src=DATA.photo2b;$('showVideo').src=DATA.video;$('bgMusic').src=DATA.audio;$('showThoughts').textContent=DATA.thoughts||'You make ordinary moments feel special.';$('showApology').textContent=DATA.apology||'I am truly sorry. I know words alone cannot fix everything, but I want you to know that I care and I will try to do better.';$('showFuture').textContent=DATA.future||'I hope we keep growing, laughing, learning and making beautiful memories together.';if(DATA.hername)$('welcome').textContent='For '+DATA.hername+' ❤️';let page=1;function show(){for(let i=1;i<=5;i++)$('p'+i).classList.toggle('active',i===page);$('counter').textContent='Page '+page+' of 5';$('prev').disabled=page===1;$('next').textContent=page===5?'Back to beginning ↺':'Next →'}$('prev').onclick=()=>{if(page>1){page--;show()}};$('next').onclick=()=>{page=page===5?1:page+1;show()};$('musicToggle').onclick=async()=>{const a=$('bgMusic');if(a.paused){try{await a.play();$('musicToggle').textContent='Ⅱ Pause music'}catch(e){alert('Tap play again to start the music.')}}else{a.pause();$('musicToggle').textContent='♫ Play music'}};document.addEventListener('visibilitychange',()=>{});setInterval(()=>{const h=document.createElement('span');h.className='heart';h.textContent=['♥','♡','💗'][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*20)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),7000)},900);</script></body></html>`;
+  const blob=new Blob([finalHTML],{type:'text/html'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='our-little-forever.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  btn.textContent='Finished app downloaded! ❤️';alert('Your finished app has been downloaded. Open it to test, then publish this HTML file on GitHub Pages to create a QR code link.');
+ }catch(e){alert('Something went wrong while preparing the app. Please try again.');btn.disabled=false;btn.textContent='Create my finished app ❤️'}
+});
+</script>
+<script>
+document.querySelectorAll('.heart').forEach(x=>x.remove());
+</script>
+</body></html>
