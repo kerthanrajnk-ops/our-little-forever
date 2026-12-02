@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffe8f0"><title>Our Little Forever ❤️</title>
+<style>
+:root{--deep:#a83d68;--ink:#62364a;--pink:#f7b6cc}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#ffe8f0,#fffafd 55%,#f9dce8);color:var(--ink);font-family:Georgia,serif;min-height:100vh}button,input,textarea{font:inherit}button{border:0;border-radius:25px;padding:11px 18px;background:#c95782;color:#fff;font-weight:bold;cursor:pointer}button.secondary{background:#f4d5e1;color:#873b5c}button:disabled{opacity:.5;cursor:wait}.wrap{max-width:900px;margin:auto;padding:16px}.card{background:#ffffffdf;border:1px solid #f1c5d5;border-radius:23px;padding:20px;box-shadow:0 12px 35px #9b4a6815;margin:12px 0}h1,h2{text-align:center;color:var(--deep)}h1{font-size:clamp(2rem,7vw,3.1rem);margin:10px 0}h2{font-size:clamp(1.5rem,5vw,2rem)}p{line-height:1.65}.muted{text-align:center;color:#9b667c}.small{font-size:.9rem;color:#956b7d}.center{text-align:center}.hidden{display:none!important}.field{margin:13px 0}label{display:block;font-weight:bold;margin:0 0 6px}input[type=email],input[type=password],input[type=text],textarea{width:100%;padding:12px;border:1px solid #e7b6c9;border-radius:12px;background:#fff;color:var(--ink)}textarea{min-height:100px;resize:vertical}input[type=file]{width:100%;padding:9px;background:#fff3f7;border-radius:12px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.status{padding:10px;background:#fff1f6;color:#8e4262;border-radius:10px;margin:10px 0}.status:empty{display:none}.page{display:none;min-height:64vh;flex-direction:column;justify-content:center}.page.active{display:flex}.hero{display:block;max-width:100%;max-height:53vh;object-fit:contain;margin:12px auto;border-radius:20px;box-shadow:0 8px 25px #a83d6825}.thoughts{min-height:48vh;padding:10px;text-align:center;line-height:1.8;font-size:clamp(1.05rem,3.5vw,1.35rem);white-space:pre-wrap}.corner{width:36%;max-width:220px;min-width:115px;aspect-ratio:1;object-fit:cover;border:7px solid white;box-shadow:0 4px 18px #9b4a6830}.tr{float:right;transform:rotate(5deg);margin:0 0 10px 12px}.bl{float:left;transform:rotate(-5deg);margin:10px 12px 0 0}video{width:100%;max-height:55vh;border-radius:18px;background:#24131b}.letter{background:#fffdfb;border:1px solid #f1c6d5;border-radius:14px;padding:clamp(18px,5vw,32px);font-size:1.12rem;line-height:1.9;white-space:pre-wrap}.future{text-align:center;font-size:clamp(1.15rem,4vw,1.55rem);line-height:1.9;white-space:pre-wrap}.nav{display:flex;justify-content:space-between;gap:12px;margin-top:18px}.nav button{min-width:110px}.music{text-align:center;margin:10px}.preview{max-width:110px;max-height:90px;object-fit:cover;border-radius:10px;margin-top:6px}.heart{position:fixed;bottom:-30px;pointer-events:none;animation:float 7s linear forwards;opacity:.5}@keyframes float{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}#qr img{display:block;margin:10px auto;max-width:220px}.pill{display:inline-block;padding:5px 10px;border-radius:20px;background:#fae2eb;color:#934563;font-size:.85rem}@media(max-width:480px){.corner{width:34%;min-width:105px;border-width:5px}.thoughts{font-size:1rem;padding:8px 4px}}
+</style>
+</head>
+<body><div class="wrap">
+<section id="dashboard" class="card hidden">
+ <h1>Our Little Forever ❤️</h1><p class="muted">Your private creator dashboard. Sign in to upload your memories and edit your five pages.</p>
+ <div id="authPanel">
+  <h2>Creator sign in</h2>
+  <div class="field"><label>Email</label><input id="email" type="email" autocomplete="email" placeholder="Your email"></div>
+  <div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters"></div>
+  <div class="row"><button id="signup">Create account</button><button id="login" class="secondary">Sign in</button></div>
+  <p class="small">Create your account once. Keep the password private. Appwrite may require email verification depending on your project settings.</p>
+ </div>
+ <div id="editorPanel" class="hidden">
+  <div class="top"><strong>Personalise your surprise 💗</strong><button id="logout" class="secondary">Sign out</button></div>
+  <div class="field"><label>Her name or nickname (optional)</label><input id="herName" type="text" placeholder="My love..."></div>
+  <div class="field"><label>Page 1 – Our picture</label><input id="photo1" type="file" accept="image/*"><div id="prevPhoto1" class="small"></div></div>
+  <div class="field"><label>Page 2 – Top-right picture</label><input id="photo2a" type="file" accept="image/*"><div id="prevPhoto2a" class="small"></div></div>
+  <div class="field"><label>Page 2 – Bottom-left picture</label><input id="photo2b" type="file" accept="image/*"><div id="prevPhoto2b" class="small"></div></div>
+  <div class="field"><label>Page 2 – My thoughts about you</label><textarea id="thoughts" placeholder="Write everything you love and appreciate about her..."></textarea></div>
+  <div class="field"><label>Page 3 – Our mini video</label><input id="video" type="file" accept="video/*"><div id="prevVideo" class="small"></div></div>
+  <div class="field"><label>Background music for all five pages</label><input id="audio" type="file" accept="audio/*"><div id="prevAudio" class="small"></div></div>
+  <div class="field"><label>Page 4 – My apology</label><textarea id="apology" placeholder="Write your sincere apology..."></textarea></div>
+  <div class="field"><label>Page 5 – Our future together</label><textarea id="future" placeholder="Write about your dreams and future together..."></textarea></div>
+  <div class="row"><button id="saveDraft">Save privately</button><button id="publish">Save & publish ❤️</button></div>
+  <div id="editStatus" class="status" role="status"></div>
+  <hr><h2>Your QR code</h2><p class="muted small">After publishing, download this QR code and share it with her.</p><div id="qr" class="center"></div><div class="center"><button id="downloadQR" class="secondary hidden">Download QR code</button></div>
+ </div>
+</section>
+
+<main id="viewer" class="card hidden">
+ <div class="music"><button id="musicToggle">♫ Play music</button></div><div id="viewerStatus" class="status"></div><div class="muted small" id="counter">Page 1 of 5</div>
+ <section class="page active" id="p1"><h1 id="welcome">Our Little Forever ❤️</h1><p class="muted">Every picture with you is a favourite memory.</p><img id="viewPhoto1" class="hero" alt="Our picture"></section>
+ <section class="page" id="p2"><h2>My Thoughts About You 💗</h2><div><img id="viewPhoto2a" class="corner tr" alt="Our memory"><div id="viewThoughts" class="thoughts"></div><img id="viewPhoto2b" class="corner bl" alt="Our memory"></div></section>
+ <section class="page" id="p3"><h2>A Little Memory of Us 🎬</h2><p class="muted">Some moments deserve to be watched again.</p><video id="viewVideo" controls playsinline></video></section>
+ <section class="page" id="p4"><h2>I'm Truly Sorry 🥺</h2><div id="viewApology" class="letter"></div></section>
+ <section class="page" id="p5"><h2>Our Future Together ✨</h2><div id="viewFuture" class="future"></div><p class="muted">One step, one day, one beautiful memory at a time. ❤️</p></section>
+ <div class="nav"><button id="prev" disabled>← Previous</button><button id="next">Next →</button></div><p class="muted small">Made with love ❤️</p>
+</main>
+</div><audio id="bgMusic" loop></audio>
+<script src="https://cdn.jsdelivr.net/npm/appwrite@29.5.0"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// ================= APPWRITE SETTINGS =================
+// Copy these IDs from your Appwrite Console after creating the project,
+// database, table and storage bucket. Never put an Appwrite API key here.
+const ENDPOINT = "https://cloud.appwrite.io/v1"; // Change if your console shows a regional endpoint.
+const PROJECT_ID = "PASTE_PROJECT_ID";
+const DATABASE_ID = "PASTE_DATABASE_ID";
+const TABLE_ID = "PASTE_TABLE_ID";
+const BUCKET_ID = "PASTE_BUCKET_ID";
+const ROW_ID = "our-love-story";
+// =====================================================
+const $=id=>document.getElementById(id);
+const ready=window.Appwrite && ![PROJECT_ID,DATABASE_ID,TABLE_ID,BUCKET_ID].some(x=>x.startsWith("PASTE_"));
+let client,account,storage,tables,user=null,content={herName:"",thoughts:"",apology:"",future:"",files:{}},isPublished=false,page=1;
+if(ready){client=new Appwrite.Client().setEndpoint(ENDPOINT).setProject(PROJECT_ID);account=new Appwrite.Account(client);storage=new Appwrite.Storage(client);tables=new Appwrite.TablesDB(client);}
+function setStatus(t){$("editStatus").textContent=t}
+function fileUrl(id){return storage.getFileView({bucketId:BUCKET_ID,fileId:id}).toString()}
+function pageShow(n){page=n;for(let i=1;i<=5;i++)$("p"+i).classList.toggle("active",i===page);$("counter").textContent="Page "+page+" of 5";$("prev").disabled=page===1;$("next").textContent=page===5?"Back to beginning ↺":"Next →"}
+$("prev").onclick=()=>{if(page>1)pageShow(page-1)};$("next").onclick=()=>pageShow(page===5?1:page+1);
+$("musicToggle").onclick=async()=>{const a=$("bgMusic");if(a.paused){try{await a.play();$("musicToggle").textContent="Ⅱ Pause music"}catch(e){$("viewerStatus").textContent="Tap Play music again to start the song."}}else{a.pause();$("musicToggle").textContent="♫ Play music"}};
+function showPublic(data){
+ $("dashboard").classList.add("hidden");$("viewer").classList.remove("hidden");
+ $("welcome").textContent=data.herName?"For "+data.herName+" ❤️":"Our Little Forever ❤️";
+ for(const [key,id] of [["photo1","viewPhoto1"],["photo2a","viewPhoto2a"],["photo2b","viewPhoto2b"]])$(id).src=data.files?.[key]?.url||"";
+ $("viewVideo").src=data.files?.video?.url||"";$("bgMusic").src=data.files?.audio?.url||"";
+ $("viewThoughts").textContent=data.thoughts||"You make ordinary moments feel special.";
+ $("viewApology").textContent=data.apology||"I am truly sorry. I care about you, and I want to listen, understand and do better.";
+ $("viewFuture").textContent=data.future||"I hope we keep growing, laughing, learning and making beautiful memories together.";
+ pageShow(1);
+}
+function renderFileStatus(){
+ for(const [key,label] of [["photo1","Page 1 picture"],["photo2a","Top-right picture"],["photo2b","Bottom-left picture"],["video","Mini video"],["audio","Background music"]]){
+  const target=key==="video"?"prevVideo":key==="audio"?"prevAudio":"prev"+key[0].toUpperCase()+key.slice(1);
+  $(target).textContent=content.files?.[key]?"Uploaded ✓ (choose a new file to replace)":"Not uploaded yet";
+ }
+}
+async function loadContent(){
+ try{const row=await tables.getRow({databaseId:DATABASE_ID,tableId:TABLE_ID,rowId:ROW_ID});content=JSON.parse(row.content_json||"{}");isPublished=!!content.published;
+  $("herName").value=content.herName||"";$("thoughts").value=content.thoughts||"";$("apology").value=content.apology||"";$("future").value=content.future||"";renderFileStatus();
+  setStatus(isPublished?"Your published content is loaded. You can edit and republish.":"Your private draft is loaded.");
+ }catch(e){content={herName:"",thoughts:"",apology:"",future:"",files:{}};renderFileStatus();setStatus("No saved draft yet. Add your media and messages, then save.");}
+}
+async function authenticate(mode){
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||password.length<8){alert("Enter your email and a password with at least 8 characters.");return}
+ try{
+  if(mode==="signup"){await account.create({userId:Appwrite.ID.unique(),email,password,name:"Apology App Creator"});await account.createEmailPasswordSession({email,password});}
+  else await account.createEmailPasswordSession({email,password});
+  user=await account.get();$("authPanel").classList.add("hidden");$("editorPanel").classList.remove("hidden");await loadContent();
+ }catch(e){alert(e.message)}
+}
+$("signup").onclick=()=>authenticate("signup");$("login").onclick=()=>authenticate("login");
+$("logout").onclick=async()=>{await account.deleteSession({sessionId:"current"});location.href=location.pathname+"?edit=1"};
+async function uploadOne(key){
+ const input=$(key),file=input.files[0];if(!file)return content.files?.[key]||null;
+ const max=key==="video"?50*1024*1024:20*1024*1024;
+ if(file.size>max)throw Error(key==="video"?"Please compress the video to under 50 MB for this bucket.":"Please keep each image or audio file under 20 MB.");
+ const permissions=[Appwrite.Permission.read(Appwrite.Role.any()),Appwrite.Permission.update(Appwrite.Role.user(user.$id)),Appwrite.Permission.delete(Appwrite.Role.user(user.$id))];
+ const uploaded=await storage.createFile({bucketId:BUCKET_ID,fileId:Appwrite.ID.unique(),file,permissions});
+ const old=content.files?.[key]?.id;
+ if(old){try{await storage.deleteFile({bucketId:BUCKET_ID,fileId:old})}catch(e){}}
+ return {id:uploaded.$id,url:fileUrl(uploaded.$id),name:file.name};
+}
+async function save(publish){
+ const btn=publish?$("publish"):$("saveDraft");btn.disabled=true;
+ try{
+  setStatus("Uploading selected media and saving your messages…");
+  const next={...content,herName:$("herName").value.trim(),thoughts:$("thoughts").value,apology:$("apology").value,future:$("future").value,files:{...(content.files||{})},published:publish};
+  for(const key of ["photo1","photo2a","photo2b","video","audio"])next.files[key]=await uploadOne(key);
+  const permissions=publish
+   ?[Appwrite.Permission.read(Appwrite.Role.any()),Appwrite.Permission.update(Appwrite.Role.user(user.$id)),Appwrite.Permission.delete(Appwrite.Role.user(user.$id))]
+   :[Appwrite.Permission.read(Appwrite.Role.user(user.$id)),Appwrite.Permission.update(Appwrite.Role.user(user.$id)),Appwrite.Permission.delete(Appwrite.Role.user(user.$id))];
+  const payload={content_json:JSON.stringify(next)};
+  try{await tables.getRow({databaseId:DATABASE_ID,tableId:TABLE_ID,rowId:ROW_ID});await tables.updateRow({databaseId:DATABASE_ID,tableId:TABLE_ID,rowId:ROW_ID,data:payload,permissions});}
+  catch(e){if(e.code===404||String(e.message).toLowerCase().includes("not found"))await tables.createRow({databaseId:DATABASE_ID,tableId:TABLE_ID,rowId:ROW_ID,data:payload,permissions});else throw e;}
+  content=next;isPublished=publish;renderFileStatus();
+  setStatus(publish?"Published! Your girlfriend can now open the website link. ❤️":"Your private draft has been saved online.");
+  if(publish)makeQR();
+ }catch(e){setStatus("Could not save: "+e.message)}
+ finally{btn.disabled=false}
+}
+$("saveDraft").onclick=()=>save(false);$("publish").onclick=()=>save(true);
+function makeQR(){if(!window.QRCode){setStatus("QR generator could not load. Check your internet connection.");return}$("qr").innerHTML="";new QRCode($("qr"),{text:location.origin+location.pathname,width:220,height:220,correctLevel:QRCode.CorrectLevel.H});$("downloadQR").classList.remove("hidden")}
+$("downloadQR").onclick=()=>{const c=$("qr").querySelector("canvas"),im=$("qr").querySelector("img"),url=c?c.toDataURL("image/png"):im?.src;if(!url)return;const a=document.createElement("a");a.href=url;a.download="our-little-forever-qr.png";a.click()};
+(async()=>{
+ const edit=new URLSearchParams(location.search).has("edit");
+ if(edit){
+  $("dashboard").classList.remove("hidden");
+  if(!ready){setStatus("CONFIG REQUIRED");$("editStatus").textContent="Add your Appwrite Project ID, Database ID, Table ID and Bucket ID in the CONFIG section of index.html, then commit the change on GitHub.";return}
+  try{user=await account.get();$("authPanel").classList.add("hidden");$("editorPanel").classList.remove("hidden");await loadContent()}catch(e){}
+ }else{
+  $("viewer").classList.remove("hidden");
+  if(!ready){$("viewerStatus").textContent="The website is being configured. Please check back soon.";return}
+  try{const row=await tables.getRow({databaseId:DATABASE_ID,tableId:TABLE_ID,rowId:ROW_ID});const data=JSON.parse(row.content_json||"{}");if(data.published)showPublic(data);else $("viewerStatus").textContent="This surprise has not been published yet."}
+  catch(e){$("viewerStatus").textContent="This surprise has not been published yet."}
+ }
+})();
+setInterval(()=>{const h=document.createElement("span");h.className="heart";h.textContent=["♥","♡","💗"][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+"vw";h.style.fontSize=(14+Math.random()*20)+"px";document.body.appendChild(h);setTimeout(()=>h.remove(),7000)},1300);
+</script></body></html>
