@@ -1,0 +1,11 @@
+{
+  "herName": "",
+  "photo1": "assets/our-picture.jpg",
+  "photo2a": "assets/thoughts-top.jpg",
+  "photo2b": "assets/thoughts-bottom.jpg",
+  "video": "assets/our-video.mp4",
+  "audio": "assets/our-song.mp3",
+  "thoughts": "Write your thoughts about her here.",
+  "apology": "Write your apology here.",
+  "future": "Write about your future together here."
+}
